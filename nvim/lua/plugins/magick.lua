@@ -1,8 +1,12 @@
 return {
 	"3rd/image.nvim",
+	-- skip the luarocks "magick" build; we use the ImageMagick CLI (magick_cli)
+	build = false,
 	config = function()
 		require("image").setup({
 			backend = "kitty",
+			-- use the ImageMagick CLI; the default "magick_rock" needs luarocks
+			processor = "magick_cli",
 			kitty_method = "normal",
 			integrations = {
 				markdown = {
