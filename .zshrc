@@ -1,5 +1,6 @@
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
+export ZSH_CUSTOM="$ZSH/custom"
 export EDITOR=nvim
 ZSH_THEME="spaceship"
 
@@ -128,7 +129,19 @@ case "$(uname)" in
     [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
     ;;
   Linux)
-    export PATH="$PATH:$HOME/.local/bin"
+    # Ryoku desktop: env (~/.local/bin first, GOBIN, CARGO_INSTALL_ROOT, VISUAL,
+    # fzf via fd) and a fix so tmux panes keep the Wayland display/clipboard
+    [ -r ~/.config/ryoku-terminal/env.sh ] && source ~/.config/ryoku-terminal/env.sh
+    [ -r ~/.config/ryoku-terminal/desktop-display.sh ] && source ~/.config/ryoku-terminal/desktop-display.sh
+
+    # History substring search: type part of a command, then Up/Down
+    if [ -r /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh ]; then
+        source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+        bindkey '^[[A' history-substring-search-up
+        bindkey '^[[B' history-substring-search-down
+    fi
+
+    [[ ":$PATH:" == *":$HOME/.local/bin:"* ]] || export PATH="$PATH:$HOME/.local/bin"
 
     # JAVA_HOME if a JDK is installed (Arch: /usr/lib/jvm/default)
     [ -d /usr/lib/jvm/default ] && export JAVA_HOME="/usr/lib/jvm/default"
