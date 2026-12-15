@@ -132,7 +132,22 @@ On Linux, `.zshrc` also loads these when present:
   in tmux panes so the clipboard keeps working
 - `zsh-history-substring-search`: type part of a command, then press Up/Down
 
-`kitty.conf` includes Ryoku's `current-theme.conf` last, so terminal colours follow the wallpaper.
+`kitty.conf` includes Ryoku's `current-theme.conf` after the repo theme, so terminal colours follow the wallpaper.
+
+### kitty transparency
+
+`kitty.conf` loads `kitty/themes/os-linux.conf` last. Set the Linux opacity and blur there;
+macOS uses the theme's values unless you add `os-macos.conf`.
+
+niri can draw its window border as a solid rectangle behind kitty, which hides the wallpaper.
+To draw only the outline, add this to `~/.config/niri/user.kdl` (Ryoku never overwrites that file):
+
+```kdl
+window-rule {
+    match app-id="^kitty$"
+    draw-border-with-background false
+}
+```
 
 ### Troubleshooting
 
